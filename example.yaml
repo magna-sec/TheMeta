@@ -1,0 +1,127 @@
+# ──────────────────────────────────────────────────────────────────────────────
+#  pe_meta_editor  —  example configuration
+# ──────────────────────────────────────────────────────────────────────────────
+#
+#  Usage:
+#    python pe_meta_editor.py <input.exe> example.yaml
+#    python pe_meta_editor.py <input.exe> example.yaml --verbose
+#
+#  IMPORTANT: InternalName and OriginalFilename should match the actual filename
+#  you save the binary as.  Mismatches are a common detection signal.
+# ──────────────────────────────────────────────────────────────────────────────
+
+# Output filename.  The patched copy is written here.
+# Omit this key to patch the input file in-place.
+output: "svchost_patched.exe"
+
+
+# ── Version information ───────────────────────────────────────────────────────
+#
+#  These values appear under:
+#    Right-click → Properties → Details
+#  and are stored in the RT_VERSION (type 16) resource section.
+#
+#  FileVersion / ProductVersion must use dot-separated integers A.B.C.D.
+#  All other values are free-form Unicode strings.
+#
+version_info:
+
+  # Match the company whose software you are impersonating
+  CompanyName:      "Microsoft Corporation"
+
+  # Shown as "File description" in Explorer Details tab
+  FileDescription:  "Host Process for Windows Services"
+
+  # Numeric version for VS_FIXEDFILEINFO  (also written to string table)
+  FileVersion:      "10.0.19041.1415"
+
+  # Should match the output filename  (without path, without extension)
+  InternalName:     "svchost"
+
+  LegalCopyright:   "\u00a9 Microsoft Corporation. All rights reserved."
+
+  # Should match the output filename  (with extension)
+  OriginalFilename: "svchost.exe"
+
+  ProductName:      "Microsoft\u00ae Windows\u00ae Operating System"
+
+  # Numeric product version for VS_FIXEDFILEINFO
+  ProductVersion:   "10.0.19041.1415"
+
+
+# ── Icon resource ────────────────────────────────────────────────────────────
+#
+#  Embed a .ico file so Explorer shows the correct icon for the file.
+#  The icon becomes RT_GROUP_ICON (id=1) + one RT_ICON per image inside the .ico.
+#
+#  Generate a sample icon first if you don't have one:
+#    python pe_meta_editor.py --new-ico icons/sample.ico
+#
+#  Simple form  (single icon, becomes the application's main icon):
+icon: "icons/sample.ico"
+
+#  Advanced form  (multiple icons with explicit group IDs):
+#  icons:
+#    - path: "icons/main.ico"
+#      group_id: 1
+#    - path: "icons/overlay.ico"
+#      group_id: 2
+
+
+# ── Additional binary resources (optional) ───────────────────────────────────
+#
+#  Embedding a large DLL raises the PE's overall entropy, which can help
+#  bypass entropy-based AV heuristics.
+#
+#  type 10 = RT_RCDATA (raw / application-defined resource)
+#  name     = arbitrary integer resource ID (must be unique per type)
+#
+#  Uncomment and adjust the block below to enable:
+#
+# add_resources:
+#   - path: "C:\\Windows\\System32\\ntdll.dll"
+#     type: 10
+#     name: 101
+#
+#   # Add a second resource with a different name ID
+#   - path: "C:\\Windows\\System32\\kernel32.dll"
+#     type: 10
+#     name: 102
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+#  Common impersonation templates (copy the version_info block you need)
+# ──────────────────────────────────────────────────────────────────────────────
+#
+#  Windows Explorer  (explorer.exe)
+#  ─────────────────────────────────
+#  FileDescription:  "Windows Explorer"
+#  InternalName:     "explorer"
+#  OriginalFilename: "EXPLORER.EXE"
+#  ProductName:      "Microsoft\u00ae Windows\u00ae Operating System"
+#  CompanyName:      "Microsoft Corporation"
+#  FileVersion:      "10.0.19041.1415"
+#  ProductVersion:   "10.0.19041.1415"
+#  LegalCopyright:   "\u00a9 Microsoft Corporation. All rights reserved."
+#
+#  OneDrive  (OneDrive.exe)
+#  ─────────────────────────
+#  FileDescription:  "Microsoft OneDrive"
+#  InternalName:     "OneDrive"
+#  OriginalFilename: "OneDrive.exe"
+#  ProductName:      "Microsoft OneDrive"
+#  CompanyName:      "Microsoft Corporation"
+#  FileVersion:      "23.184.0903.0001"
+#  ProductVersion:   "23.184.0903.0001"
+#  LegalCopyright:   "\u00a9 Microsoft Corporation. All rights reserved."
+#
+#  Chrome  (chrome.exe)
+#  ─────────────────────
+#  FileDescription:  "Google Chrome"
+#  InternalName:     "chrome_exe"
+#  OriginalFilename: "chrome.exe"
+#  ProductName:      "Google Chrome"
+#  CompanyName:      "Google LLC"
+#  FileVersion:      "117.0.5938.132"
+#  ProductVersion:   "117.0.5938.132"
+#  LegalCopyright:   "Copyright 2023 Google LLC. All rights reserved."

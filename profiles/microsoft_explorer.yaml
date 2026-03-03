@@ -1,0 +1,13 @@
+output: "explorer.exe"
+
+version_info:
+  CompanyName:      "Microsoft Corporation"
+  FileDescription:  "Windows Explorer"
+  FileVersion:      "10.0.19041.1415"
+  InternalName:     "explorer"
+  LegalCopyright:   "\u00a9 Microsoft Corporation. All rights reserved."
+  OriginalFilename: "EXPLORER.EXE"
+  ProductName:      "Microsoft\u00ae Windows\u00ae Operating System"
+  ProductVersion:   "10.0.19041.1415"
+
+icon: "icons/sample.ico"

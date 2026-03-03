@@ -1,0 +1,13 @@
+output: "chrome.exe"
+
+version_info:
+  CompanyName:      "Google LLC"
+  FileDescription:  "Google Chrome"
+  FileVersion:      "117.0.5938.132"
+  InternalName:     "chrome_exe"
+  LegalCopyright:   "Copyright 2023 Google LLC. All rights reserved."
+  OriginalFilename: "chrome.exe"
+  ProductName:      "Google Chrome"
+  ProductVersion:   "117.0.5938.132"
+
+icon: "icons/sample.ico"

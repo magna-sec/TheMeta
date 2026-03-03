@@ -1,0 +1,46 @@
+# ── Claude Code session data ──────────────────────────────────────────────────
+.claude/
+
+# ── Generated / output binaries ───────────────────────────────────────────────
+# Don't commit patched executables or the sample test EXE
+*.exe
+*.dll
+
+# Keep the icons folder itself but ignore generated/test icons
+icons/*.ico
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Virtual environments ───────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Scratch / working directories ─────────────────────────────────────────────
+testing/
+
+# ── Editor / OS artifacts ─────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+nul
+
+# ── Secrets / configs with credentials ───────────────────────────────────────
+.env
+*.pem
+*.key

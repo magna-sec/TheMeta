@@ -1,0 +1,13 @@
+output: "msedge.exe"
+
+version_info:
+  CompanyName:      "Microsoft Corporation"
+  FileDescription:  "Microsoft Edge"
+  FileVersion:      "117.0.2045.47"
+  InternalName:     "msedge_exe"
+  LegalCopyright:   "\u00a9 Microsoft Corporation. All rights reserved."
+  OriginalFilename: "msedge.exe"
+  ProductName:      "Microsoft Edge"
+  ProductVersion:   "117.0.2045.47"
+
+icon: "icons/sample.ico"

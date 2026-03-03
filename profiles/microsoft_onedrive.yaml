@@ -1,0 +1,13 @@
+output: "OneDrive.exe"
+
+version_info:
+  CompanyName:      "Microsoft Corporation"
+  FileDescription:  "Microsoft OneDrive"
+  FileVersion:      "23.184.0903.0001"
+  InternalName:     "OneDrive"
+  LegalCopyright:   "\u00a9 Microsoft Corporation. All rights reserved."
+  OriginalFilename: "OneDrive.exe"
+  ProductName:      "Microsoft OneDrive"
+  ProductVersion:   "23.184.0903.0001"
+
+icon: "icons/sample.ico"

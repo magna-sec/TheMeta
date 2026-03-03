@@ -1,0 +1,13 @@
+output: "RuntimeBroker.exe"
+
+version_info:
+  CompanyName:      "Microsoft Corporation"
+  FileDescription:  "Runtime Broker"
+  FileVersion:      "10.0.19041.1415"
+  InternalName:     "RuntimeBroker"
+  LegalCopyright:   "\u00a9 Microsoft Corporation. All rights reserved."
+  OriginalFilename: "RuntimeBroker.exe"
+  ProductName:      "Microsoft\u00ae Windows\u00ae Operating System"
+  ProductVersion:   "10.0.19041.1415"
+
+icon: "icons/sample.ico"
